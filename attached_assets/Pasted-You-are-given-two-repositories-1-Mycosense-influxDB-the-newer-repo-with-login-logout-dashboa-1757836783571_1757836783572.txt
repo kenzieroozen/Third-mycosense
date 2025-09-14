@@ -1,0 +1,74 @@
+You are given two repositories: 
+1. Mycosense-influxDB (the newer repo, with login, logout, dashboard, file structure, modern Next.js/TS design).
+2. Mycosense-web (the older repo, with CSV uploads, Plotly charts, data analysis features).
+
+⚡ Your task:
+Rebuild the Mycosense web application by COMBINING the **design & architecture of the newer repo** (repo #1) with the **data handling and visualization style of the older repo** (repo #2).
+
+---
+
+### Requirements:
+1. **Keep all UI/UX and file structure** from the NEW repo:
+   - Authentication (login, logout, profile)
+   - Dashboard section with cards, sections, navigation
+   - Upload zone for CSV
+   - Data visualization section
+   - Theming (Tailwind, shadcn, dark mode, etc.)
+
+2. **Replace InfluxDB + Grafana** with simpler data flow:
+   - Data input = CSV upload (x, y, voltage, pollutant)
+   - Data storage = simple local DB (SQLite or JSON or Postgres) instead of InfluxDB
+   - Analysis = use Python/TS scripts for:
+     - Heatmap (Plotly.js / Chart.js)
+     - Pollutant distribution bar chart
+     - Voltage trend line chart
+     - Insights (safe / moderate / dangerous levels)
+     - AI/ML-ready stubs (optional, can be expanded later)
+
+3. **Visualization**:
+   - Use Plotly.js or Chart.js inside the frontend React/Next.js pages.
+   - Ensure all charts match the style of the new repo’s dashboard (modern, glassmorphism, Tailwind styled containers).
+   - Support Heatmap, Bar, Line charts just like in repo #2.
+
+4. **Features to preserve**:
+   - Login/logout and profile handling
+   - CSV upload and processing
+   - Dashboard navigation (Home, Heatmap, Analytics, Insights, Profile)
+   - Download/export option for charts
+   - Data insights summary (safe, warning, danger)
+
+5. **Implementation details**:
+   - Data from CSV is parsed and stored in a lightweight DB (SQLite, Prisma ORM).
+   - After upload, the parsed data is displayed using Plotly/Chart.js in dashboard sections.
+   - No InfluxDB/Grafana setup is needed.
+   - Keep TypeScript and React Query state management as in repo #1.
+   - Maintain modular code (file-upload-zone.tsx, data-visualization.tsx, etc.) but refactor logic to handle Plotly instead of Grafana dashboards.
+
+6. **Output**:
+   - A working Next.js/TypeScript web application with:
+     - Auth
+     - CSV upload
+     - Local DB (SQLite/Prisma recommended)
+     - Plotly/Chart.js-based visualizations
+     - Insight cards
+
+---
+
+### Example workflow:
+- User logs in → navigates to Dashboard.  
+- User uploads CSV with soil data (x, y, voltage, pollutant).  
+- Backend parses CSV, stores data in SQLite.  
+- Dashboard shows:
+  - Heatmap of soil voltage contamination (Plotly heatmap).  
+  - Bar chart of pollutant distribution.  
+  - Line chart of voltage trend.  
+  - Insights box with risk level.  
+- User can export results.  
+
+---
+
+### Important:
+- Preserve ALL the design + UI components of repo #1.
+- Replace ONLY the database and visualization layer with simpler CSV + Plotly/Chart.js (like repo #2).
+- Do NOT remove login/logout/dashboard/profile.
+- Do NOT use InfluxDB or Grafana in this version.
